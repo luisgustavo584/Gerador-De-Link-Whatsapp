@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Link do WhatsApp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.container {
+  background: rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1 {
+  text-align: center;
+}
+
+input, textarea, button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+input, textarea {
+  background: #fff;
+  color: #000;
+}
+
+button {
+  background: #fff;
+  color: #128C7E;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e0e0e0;
+}
+
+.result {
+  margin-top: 15px;
+  word-break: break-all;
+  background: rgba(255,255,255,0.2);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gerador WhatsApp</h1><input type="text" id="numero" placeholder="Número com DDD (ex: 559999999999)">
+<textarea id="mensagem" placeholder="Mensagem opcional"></textarea>
+
+<button onclick="gerarLink()">Gerar Link</button>
+
+<div class="result" id="resultado"></div>
+
+  </div>  <script>
+    function gerarLink() {
+      let numero = document.getElementById('numero').value.replace(/\D/g, '');
+      let mensagem = encodeURIComponent(document.getElementById('mensagem').value);
+
+      if (!numero) {
+        alert('Digite um número válido!');
+        return;
+      }
+
+      let link = `https://wa.me/${numero}?text=${mensagem}`;
+
+      document.getElementById('resultado').innerHTML = `<a href="${link}" target="_blank" style="color:white;">${link}</a>`;
+    }
+  </script></body>
+</html>
